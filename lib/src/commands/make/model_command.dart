@@ -78,6 +78,25 @@ class ModelCommand extends Command<int>
         'force',
         negatable: false,
         help: 'Force overwrite existing files without prompting',
+      )
+      // Non-interactive mode flags (hidden from help, used for CI/CD and testing)
+      ..addFlag(
+        'no-prompt',
+        negatable: false,
+        hide: true,
+        help: 'Disable all interactive prompts (useful for CI/CD)',
+      )
+      ..addFlag(
+        'auto-build-runner',
+        negatable: false,
+        hide: true,
+        help: 'Automatically run build_runner without prompting',
+      )
+      ..addFlag(
+        'auto-install',
+        negatable: false,
+        hide: true,
+        help: 'Automatically install missing dependencies without prompting',
       );
   }
 

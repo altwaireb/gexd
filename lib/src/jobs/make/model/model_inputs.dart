@@ -124,6 +124,9 @@ class ModelInputs
       onPath: onPath,
       force: force,
       component: component,
+      noPrompt: argResults['no-prompt'] as bool? ?? false,
+      autoBuildRunner: argResults['auto-build-runner'] as bool? ?? false,
+      autoInstall: argResults['auto-install'] as bool? ?? false,
     );
   }
 

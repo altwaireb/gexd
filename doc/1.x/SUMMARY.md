@@ -28,7 +28,7 @@
 * [Locale](commands/locale_command.md)
 * [Generate](commands/locales/generate_command.md)
 
-## Component Generation Commands
+## Make Commands
 
 * [Make](commands/make_command.md)
   * [Binding](commands/make/binding_command.md)

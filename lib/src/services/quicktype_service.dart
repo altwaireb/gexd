@@ -89,7 +89,13 @@ class QuicktypeService {
 
     try {
       progress.update('Downloading data from: $url');
-      final response = await http.get(Uri.parse(url));
+      final response = await http.get(
+        Uri.parse(url),
+        headers: {
+          'User-Agent': 'Gexd-CLI (Dart HTTP Client)',
+          'Accept': 'application/json',
+        },
+      );
 
       if (response.statusCode != 200) {
         progress.fail('Failed to fetch JSON from URL');

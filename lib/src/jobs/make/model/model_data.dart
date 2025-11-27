@@ -21,6 +21,9 @@ class ModelData {
   final NameComponent component;
   final String? onPath;
   final bool force;
+  final bool noPrompt;
+  final bool autoBuildRunner;
+  final bool autoInstall;
 
   ModelData({
     required this.name,
@@ -39,6 +42,9 @@ class ModelData {
     required this.onPath,
     required this.force,
     required this.component,
+    this.noPrompt = false,
+    this.autoBuildRunner = false,
+    this.autoInstall = false,
   });
 
   Map<String, dynamic> toVars() => {'name': name};

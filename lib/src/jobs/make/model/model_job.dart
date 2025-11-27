@@ -89,6 +89,7 @@ class ModelJob {
     if (validation.hasWarnings) {
       final shouldAutoFix = await _promptAutoFix();
       if (shouldAutoFix) {
+        logger.info('Installing missing dependencies...');
         await environmentService.autoFixEnvironment(data.style);
       }
     }
@@ -275,7 +276,13 @@ class ModelJob {
 
       case ModelInputSourceType.url:
         // Use HTTP client to get fresh JSON for relationship processing
-        final response = await http.get(Uri.parse(data.urlPath!));
+        final response = await http.get(
+          Uri.parse(data.urlPath!),
+          headers: {
+            'User-Agent': 'Gexd-CLI (Dart HTTP Client)',
+            'Accept': 'application/json',
+          },
+        );
         if (response.statusCode == 200) {
           return response.body;
         } else {
@@ -340,6 +347,11 @@ class ModelJob {
 
   /// Prompt for auto-fix
   Future<bool> _promptAutoFix() async {
+    // If no-prompt or auto-install is enabled, return true automatically
+    if (data.noPrompt || data.autoInstall) {
+      return true;
+    }
+
     try {
       return await prompt.confirm(
         'Would you like to auto-fix the environment by installing missing dependencies?',
@@ -353,6 +365,11 @@ class ModelJob {
 
   /// Prompt for equatable installation
   Future<bool> _promptEquatableInstall() async {
+    // If no-prompt or auto-install is enabled, return true automatically
+    if (data.noPrompt || data.autoInstall) {
+      return true;
+    }
+
     try {
       return await prompt.confirm(
         'Equatable package is not installed. Would you like to install it now?',
@@ -366,6 +383,11 @@ class ModelJob {
 
   /// Prompt for build runner
   Future<bool> _promptBuildRunner() async {
+    // If no-prompt or auto-build-runner is enabled, return true automatically
+    if (data.noPrompt || data.autoBuildRunner) {
+      return true;
+    }
+
     try {
       return await prompt.confirm(
         'Would you like to run build_runner now to generate serialization code?',

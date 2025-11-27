@@ -7,9 +7,16 @@ import 'package:mason_logger/mason_logger.dart';
 Future<void> main(List<String> arguments) async {
   final runner = GexdCommandRunner();
 
-  ProcessSignal.sigint.watch().listen((_) {
-    stdout.writeln('\n🛑 Operation cancelled by user.');
-    flushThenExit(ExitCode.software.code);
+  // Handle Ctrl+C gracefully
+  ProcessSignal.sigint.watch().listen((_) async {
+    try {
+      // Use print instead of stdout.writeln to avoid StreamSink issues
+      print('\n🛑 Operation cancelled by user.');
+      await flushThenExit(ExitCode.software.code);
+    } catch (_) {
+      // Ignore errors during shutdown
+      exit(ExitCode.software.code);
+    }
   });
 
   try {

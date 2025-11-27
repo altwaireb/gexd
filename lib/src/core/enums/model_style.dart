@@ -24,7 +24,7 @@ enum ModelStyle {
     displayName: 'Freezed model',
     description: 'Immutable models with Freezed and JSON serialization',
     requiresBuildRunner: true,
-    dependencies: ['freezed', 'json_annotation'],
+    dependencies: ['freezed_annotation', 'json_annotation'],
     devDependencies: ['freezed', 'json_serializable', 'build_runner'],
   );
 

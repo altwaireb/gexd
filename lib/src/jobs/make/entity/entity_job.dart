@@ -188,7 +188,13 @@ class EntityJob {
     }
 
     logger.detail('Fetching JSON from URL: ${data.urlPath}');
-    final response = await http.get(Uri.parse(data.urlPath!));
+    final response = await http.get(
+      Uri.parse(data.urlPath!),
+      headers: {
+        'User-Agent': 'Gexd-CLI (Dart HTTP Client)',
+        'Accept': 'application/json',
+      },
+    );
 
     if (response.statusCode != 200) {
       throw ValidationException.custom(

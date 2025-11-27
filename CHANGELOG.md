@@ -1,3 +1,8 @@
+## 0.1.14
+
+- **Freezed Fix** - Fixed freezed model dependency conflict by using `freezed_annotation` instead of `freezed` in regular dependencies
+- **🤖 Internal Improvements** - Added hidden CI/CD flags for automated testing
+
 ## 0.1.13
 
 - **🎯 Interactive Mode Fix** - Fixed all `make` commands to properly ask for options in interactive mode
